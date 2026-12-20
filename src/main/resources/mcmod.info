@@ -1,0 +1,16 @@
+[
+  {
+    "modid": "badlionremake",
+    "name": "Badlion-style Forge Remake",
+    "description": "An original Minecraft 1.8.9 Forge client-side HUD and module menu.",
+    "version": "${version}",
+    "mcversion": "1.8.9",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Community remake"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
