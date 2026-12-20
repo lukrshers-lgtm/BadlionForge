@@ -1,5 +1,6 @@
 package com.remake.badlion;
 
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiLanguage;
 import net.minecraft.client.gui.GuiMultiplayer;
@@ -7,15 +8,20 @@ import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSelectWorld;
 import net.minecraft.client.resources.I18n;
+import net.minecraft.client.renderer.ThreadDownloadImageData;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import java.io.IOException;
+import java.io.File;
 
 /** Badlion-inspired title screen, styled after the supplied reference screenshot. */
 public class BadlionMainMenu extends GuiScreen {
     private static final int PANEL = 0x66000000;
     private static final int BORDER = 0x887F8791;
     private static final int WHITE = 0xFFF5F5F5;
+    private static final ResourceLocation BADLION_LOGO = new ResourceLocation("badlionremake", "badlion_official_logo");
+    private static final String BADLION_LOGO_URL = "https://assets.badlion.net/site/assets/badlion-logo.png";
+    private static boolean logoRequested = false;
     private int menuX, menuY, wide, half;
 
     @Override
@@ -69,23 +75,14 @@ public class BadlionMainMenu extends GuiScreen {
         GL11.glEnable(GL11.GL_TEXTURE_2D);
     }
 
-    private void drawLionBadge(int cx, int top) {
-        // Hexagonal cyan badge and a small original pixel-art lion mark.
-        int[] hx = {0, 27, 54, 54, 27, 0};
-        int[] hy = {17, 0, 17, 61, 78, 61};
-        GL11.glDisable(GL11.GL_TEXTURE_2D);
-        GL11.glColor4f(0.08f, 0.68f, 0.86f, 1f);
-        GL11.glBegin(GL11.GL_POLYGON);
-        for (int i = 0; i < 6; i++) GL11.glVertex2f(cx - 27 + hx[i], top + hy[i]);
-        GL11.glEnd();
-        GL11.glEnable(GL11.GL_TEXTURE_2D);
-
-        circle(cx, top + 39, 24, 0xFF101010);
-        circle(cx, top + 39, 17, 0xFFFFC13B);
-        drawRect(cx - 12, top + 31, cx - 3, top + 35, 0xFF111111);
-        drawRect(cx + 3, top + 31, cx + 12, top + 35, 0xFF111111);
-        drawRect(cx - 3, top + 37, cx + 3, top + 43, 0xFF171717);
-        drawRect(cx - 7, top + 48, cx + 7, top + 50, 0xFF171717);
+    private void drawOfficialLionLogo(int cx, int top) {
+        if (!logoRequested) {
+            logoRequested = true;
+            mc.getTextureManager().loadTexture(BADLION_LOGO,
+                    new ThreadDownloadImageData((File)null, BADLION_LOGO_URL, (ResourceLocation)null, null));
+        }
+        mc.getTextureManager().bindTexture(BADLION_LOGO);
+        Gui.drawModalRectWithCustomSizedTexture(cx - 64, top, 0, 0, 128, 128, 128, 128);
     }
 
     @Override
@@ -95,8 +92,8 @@ public class BadlionMainMenu extends GuiScreen {
 
         int cx = width / 2;
         int logoTop = Math.max(18, height / 2 - 258);
-        drawLionBadge(cx, logoTop);
-        drawCenteredString(fontRendererObj, "BADLION CLIENT", cx, logoTop + 89, WHITE);
+        drawOfficialLionLogo(cx, logoTop);
+        drawCenteredString(fontRendererObj, "BADLION CLIENT", cx, logoTop + 137, WHITE);
 
         // Small utility tiles along the upper-left, matching the reference's icon strip.
         String[] icons = {"⚒", "◉", "◎", "▤", "?"};
