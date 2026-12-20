@@ -30,7 +30,7 @@ public class BadlionMainMenu extends GuiScreen {
         wide = Math.min(432, width - 32);
         half = (wide - 15) / 2;
         menuX = width / 2 - wide / 2;
-        menuY = height / 2 + 17;
+        menuY = Math.round(height * 0.372f);
 
         buttonList.add(new GuiButton(0, menuX, menuY, wide, 45, I18n.format("menu.singleplayer")));
         buttonList.add(new GuiButton(1, menuX, menuY + 60, wide, 45, I18n.format("menu.multiplayer")));
@@ -82,7 +82,7 @@ public class BadlionMainMenu extends GuiScreen {
                     new ThreadDownloadImageData((File)null, BADLION_LOGO_URL, (ResourceLocation)null, null));
         }
         mc.getTextureManager().bindTexture(BADLION_LOGO);
-        Gui.drawModalRectWithCustomSizedTexture(cx - 64, top, 0, 0, 128, 128, 128, 128);
+        Gui.drawModalRectWithCustomSizedTexture(cx - 64, top, 0, 0, 128, 147, 128, 147);
     }
 
     @Override
@@ -91,9 +91,9 @@ public class BadlionMainMenu extends GuiScreen {
         drawRect(0, 0, width, height, 0x22000000);
 
         int cx = width / 2;
-        int logoTop = Math.max(18, height / 2 - 258);
+        int logoTop = Math.max(12, Math.round(height * 0.073f));
         drawOfficialLionLogo(cx, logoTop);
-        drawCenteredString(fontRendererObj, "BADLION CLIENT", cx, logoTop + 137, WHITE);
+        drawCenteredString(fontRendererObj, "BADLION CLIENT", cx, logoTop + 169, WHITE);
 
         // Small utility tiles along the upper-left, matching the reference's icon strip.
         String[] icons = {"⚒", "◉", "◎", "▤", "?"};
@@ -112,7 +112,7 @@ public class BadlionMainMenu extends GuiScreen {
         super.drawScreen(mouseX, mouseY, partialTicks);
 
         // Store tile and version label.
-        int sx = width - 190, sy = height - 130;
+        int sx = width - 190, sy = height - 147;
         outlinedPanel(sx, sy, 174, 112);
         drawCenteredString(fontRendererObj, "Badlion Store", sx + 87, sy + 14, WHITE);
         drawCenteredString(fontRendererObj, "🛒", sx + 87, sy + 48, WHITE);
