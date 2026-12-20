@@ -8,20 +8,16 @@ import net.minecraft.client.gui.GuiOptions;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiSelectWorld;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.client.renderer.ThreadDownloadImageData;
 import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import java.io.IOException;
-import java.io.File;
 
 /** Badlion-inspired title screen, styled after the supplied reference screenshot. */
 public class BadlionMainMenu extends GuiScreen {
     private static final int PANEL = 0x66000000;
     private static final int BORDER = 0x887F8791;
     private static final int WHITE = 0xFFF5F5F5;
-    private static final ResourceLocation BADLION_LOGO = new ResourceLocation("badlionremake", "badlion_official_logo");
-    private static final String BADLION_LOGO_URL = "https://assets.badlion.net/site/assets/badlion-logo.png";
-    private static boolean logoRequested = false;
+    private static final ResourceLocation BADLION_LOGO = new ResourceLocation("badlionremake", "textures/gui/badlion-client-logo.png");
     private int menuX, menuY, wide, half;
 
     @Override
@@ -76,13 +72,8 @@ public class BadlionMainMenu extends GuiScreen {
     }
 
     private void drawOfficialLionLogo(int cx, int top) {
-        if (!logoRequested) {
-            logoRequested = true;
-            mc.getTextureManager().loadTexture(BADLION_LOGO,
-                    new ThreadDownloadImageData((File)null, BADLION_LOGO_URL, (ResourceLocation)null, null));
-        }
         mc.getTextureManager().bindTexture(BADLION_LOGO);
-        Gui.drawModalRectWithCustomSizedTexture(cx - 64, top, 0, 0, 128, 147, 128, 147);
+        Gui.drawModalRectWithCustomSizedTexture(cx - 130, top, 0, 0, 260, 140, 260, 140);
     }
 
     @Override
@@ -93,7 +84,6 @@ public class BadlionMainMenu extends GuiScreen {
         int cx = width / 2;
         int logoTop = Math.max(12, Math.round(height * 0.073f));
         drawOfficialLionLogo(cx, logoTop);
-        drawCenteredString(fontRendererObj, "BADLION CLIENT", cx, logoTop + 169, WHITE);
 
         // Small utility tiles along the upper-left, matching the reference's icon strip.
         String[] icons = {"⚒", "◉", "◎", "▤", "?"};
