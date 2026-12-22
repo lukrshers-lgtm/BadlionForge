@@ -7,7 +7,7 @@ import java.io.IOException;
 public class ModuleMenu extends GuiScreen {
     private final String[] names = {
             "FPS Display", "Coordinates", "Keystrokes", "CPS Display",
-            "Toggle Sprint", "Hold C to Zoom", "Hide Scoreboard", "Custom Main Menu"
+            "Toggle Sprint", "Hold C to Zoom", "Custom Main Menu"
     };
     private boolean[] value;
     private int panelX, panelY;
@@ -16,7 +16,7 @@ public class ModuleMenu extends GuiScreen {
     public void initGui() {
         ModuleSettings s = BadlionRemake.SETTINGS;
         value = new boolean[] {s.fps, s.coords, s.keystrokes, s.cps,
-                s.toggleSprint, s.zoom, s.hideScoreboard, s.customMainMenu};
+                s.toggleSprint, s.zoom, s.customMainMenu};
         panelX = width / 2 - 150;
         panelY = height / 2 - 145;
         buttonList.clear();
@@ -46,8 +46,7 @@ public class ModuleMenu extends GuiScreen {
             case 3: s.cps = value[3]; break;
             case 4: s.toggleSprint = value[4]; break;
             case 5: s.zoom = value[5]; break;
-            case 6: s.hideScoreboard = value[6]; break;
-            case 7: s.customMainMenu = value[7]; break;
+            case 6: s.customMainMenu = value[6]; break;
         }
         b.displayString = label(b.id);
     }
