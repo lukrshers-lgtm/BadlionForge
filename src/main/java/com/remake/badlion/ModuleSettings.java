@@ -7,6 +7,5 @@ public class ModuleSettings {
     public boolean cps = true;
     public boolean toggleSprint = false;
     public boolean zoom = true;
-    public boolean hideScoreboard = false;
     public boolean customMainMenu = true;
 }
