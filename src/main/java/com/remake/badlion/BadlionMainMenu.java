@@ -24,6 +24,10 @@ public class BadlionMainMenu extends GuiScreen {
             new ResourceLocation("badlionremake", "textures/menu/home/regular-button.png");
     private static final ResourceLocation BUTTON_HOVER =
             new ResourceLocation("badlionremake", "textures/menu/home/hoverstate-button.png");
+    private static final ResourceLocation SINGLEPLAYER_ICON =
+            new ResourceLocation("badlionremake", "textures/menu/home/singleplayer-icon.png");
+    private static final ResourceLocation MULTIPLAYER_ICON =
+            new ResourceLocation("badlionremake", "textures/menu/home/multiplayer-icon.png");
     private int menuX, menuY, wide, half;
 
     @Override
@@ -34,8 +38,8 @@ public class BadlionMainMenu extends GuiScreen {
         menuX = width / 2 - wide / 2;
         menuY = Math.round(height * 0.372f);
 
-        buttonList.add(new BadlionButton(0, menuX, menuY, wide, 45, I18n.format("menu.singleplayer")));
-        buttonList.add(new BadlionButton(1, menuX, menuY + 60, wide, 45, I18n.format("menu.multiplayer")));
+        buttonList.add(new BadlionButton(0, menuX, menuY, wide, 45, I18n.format("menu.singleplayer"), SINGLEPLAYER_ICON));
+        buttonList.add(new BadlionButton(1, menuX, menuY + 60, wide, 45, I18n.format("menu.multiplayer"), MULTIPLAYER_ICON));
         buttonList.add(new BadlionButton(2, menuX, menuY + 120, half, 45, "BLC Options"));
         buttonList.add(new BadlionButton(3, menuX + half + 15, menuY + 120, half, 45, "Cosmetics"));
         buttonList.add(new BadlionButton(4, menuX, menuY + 180, half, 45, I18n.format("menu.options")));
@@ -55,8 +59,15 @@ public class BadlionMainMenu extends GuiScreen {
     }
 
     private static class BadlionButton extends GuiButton {
+        private final ResourceLocation icon;
+
         BadlionButton(int id, int x, int y, int width, int height, String text) {
+            this(id, x, y, width, height, text, null);
+        }
+
+        BadlionButton(int id, int x, int y, int width, int height, String text, ResourceLocation icon) {
             super(id, x, y, width, height, text);
+            this.icon = icon;
         }
 
         @Override
@@ -68,8 +79,14 @@ public class BadlionMainMenu extends GuiScreen {
             Gui.drawModalRectWithCustomSizedTexture(xPosition, yPosition, 0, 0,
                     width, height, 400, 100);
             int color = enabled ? 0xFFFFFFFF : 0xFF999999;
-            minecraft.fontRendererObj.drawStringWithShadow(displayString,
-                    xPosition + width / 2 - minecraft.fontRendererObj.getStringWidth(displayString) / 2,
+            int textX = xPosition + width / 2 - minecraft.fontRendererObj.getStringWidth(displayString) / 2;
+            if (icon != null) {
+                minecraft.getTextureManager().bindTexture(icon);
+                Gui.drawModalRectWithCustomSizedTexture(xPosition + 13, yPosition + 10,
+                        0, 0, 24, 24, 32, 32);
+                textX += 12;
+            }
+            minecraft.fontRendererObj.drawStringWithShadow(displayString, textX,
                     yPosition + (height - 8) / 2, color);
         }
     }
