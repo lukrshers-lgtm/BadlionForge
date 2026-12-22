@@ -4,7 +4,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraftforge.client.event.FOVUpdateEvent;
-import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.lwjgl.input.Keyboard;
@@ -36,14 +35,6 @@ public class HudRenderer {
         if (BadlionRemake.SETTINGS.zoom && BadlionRemake.zoomKey != null
                 && BadlionRemake.zoomKey.isKeyDown()) {
             event.newfov = event.newfov * 0.25F;
-        }
-    }
-
-    @SubscribeEvent
-    public void onOverlay(RenderGameOverlayEvent.Pre event) {
-        if (event.type == RenderGameOverlayEvent.ElementType.SCOREBOARD
-                && BadlionRemake.SETTINGS.hideScoreboard) {
-            event.setCanceled(true);
         }
     }
 
