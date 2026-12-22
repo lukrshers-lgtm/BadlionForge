@@ -14,7 +14,6 @@ Implemented in this branch:
 - Left/right CPS counters.
 - Hold-C zoom.
 - Toggle sprint.
-- Hide scoreboard toggle.
 - Existing Badlion menu textures and supplied bed textures.
 
 ## Build
