@@ -1,7 +1,9 @@
-name: Release
+name: Build and release BadlionForge
 
 on:
   push:
+    branches:
+      - badlion-1.8.9-port
     tags:
       - "v*"
   workflow_dispatch:
@@ -10,12 +12,12 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: badlionforge-build-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
-    name: Build and publish BadlionForge jar
+    name: Build Minecraft 1.8.9 Forge mod
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -29,25 +31,23 @@ jobs:
           distribution: temurin
           java-version: "8"
 
-      # This project is root-level and does not currently include gradlew.
-      # ForgeGradle 2.1 uses the legacy Gradle 2.14.1 toolchain.
       - name: Set up Gradle 2.14.1
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "2.14.1"
 
-      - name: Build Forge mod
+      - name: Prepare Forge workspace and build
         run: gradle setupCIWorkspace build --stacktrace --no-daemon
 
-      - name: Upload build artifact
+      - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
-          name: BadlionForge-${{ github.ref_name }}
+          name: BadlionForge-1.8.9-${{ github.sha }}
           path: build/libs/*.jar
           if-no-files-found: error
           retention-days: 30
 
-      - name: Create GitHub Release
+      - name: Publish tagged release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -56,10 +56,6 @@ jobs:
           JAR=$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*sources*' | head -n 1)
           test -n "$JAR"
           HASH=$(sha256sum "$JAR" | awk '{print $1}')
-          NOTES="BadlionForge ${GITHUB_REF_NAME} — built from commit ${GITHUB_SHA}.
-
-          SHA256:
-          \`${HASH}\`"
           gh release create "${GITHUB_REF_NAME}" "$JAR" \
             --title "BadlionForge ${GITHUB_REF_NAME}" \
-            --notes "$NOTES"
+            --notes "Minecraft 1.8.9 Forge build. SHA256: ${HASH}"
